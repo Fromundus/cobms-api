@@ -1,0 +1,30 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\Setting;
+use App\Models\User;
+// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
+
+class DatabaseSeeder extends Seeder
+{
+    /**
+     * Seed the application's database.
+     */
+    public function run(): void
+    {
+        User::factory()->create([
+            'name' => 'Superadmin',
+            'username' => 'superadmin',
+            'password' => Hash::make(1234),
+            'employeeid' => 1390,
+            'status' => 'active'
+        ]);
+
+        $this->call([
+            //
+        ]);
+    }
+}
