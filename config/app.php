@@ -54,6 +54,8 @@ return [
 
     'url' => env('APP_URL', 'http://localhost'),
 
+    'portal_url' => env('PORTAL_APP_URL', 'https://employeeapi.ficelcoagma.com'),
+
     /*
     |--------------------------------------------------------------------------
     | Application Timezone

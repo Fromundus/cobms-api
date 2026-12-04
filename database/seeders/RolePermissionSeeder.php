@@ -49,36 +49,7 @@ class RolePermissionSeeder extends Seeder
         }
 
         $roles = [
-            'superadmin' => [
-                // Dashboard
-                'dashboard.view',
-
-                // Users
-                'users.view',
-                'users.create',
-                'users.update',
-                'users.delete',
-
-                // Roles
-                'roles.view',
-                'roles.create',
-                'roles.update',
-                'roles.delete',
-
-                // Activity Logs
-                'logs.view',
-
-                // System
-                'profile.view'
-            ],
-
-            'user' => [
-                // Dashboard
-                'dashboard.view',
-
-                // System
-                'profile.view'
-            ],
+            'Superadmin' => $permissions,
         ];
 
         foreach ($roles as $roleName => $rolePermissions) {

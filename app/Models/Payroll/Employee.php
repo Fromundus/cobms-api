@@ -20,6 +20,11 @@ class Employee extends Model
 
     public $incrementing = false;
 
+    protected $appends = [
+        'fullname',
+        'profile_pic',
+    ];
+
     protected $fillable = [
         'allow_bid',
         'birthdate',
@@ -49,5 +54,29 @@ class Employee extends Model
         return $this->hasOne(EmploymentSetup::class, 'employeeid', 'employeeid')
                     ->where('isServiceRec', 0)
                     ->orderByDesc('employment_code'); // latest employment_code
+    }
+
+    public function getFullnameAttribute()
+    {
+        $firstname = $this->firstname;
+        $middlename = $this->middlename;
+        $lastname = $this->lastname;
+        $suffix = $this->suffix;
+
+        return "{$lastname}, {$firstname} {$middlename} {$suffix}";
+    }
+
+    public function getProfilePicAttribute()
+    {
+        if (!$this->photopath) {
+            return null;
+        }
+
+        $filename = basename(
+            str_replace('\\', '/', $this->photopath),
+            '.jpg'
+        );
+
+        return config('app.portal_url') . '/api/image/' . $filename;
     }
 }

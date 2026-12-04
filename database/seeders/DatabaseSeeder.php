@@ -15,16 +15,20 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        User::factory()->create([
-            'name' => 'Superadmin',
-            'username' => 'superadmin',
-            'password' => Hash::make(1234),
-            'employeeid' => 1390,
-            'status' => 'active'
+        $this->call([
+            RolePermissionSeeder::class,
         ]);
 
-        $this->call([
-            //
-        ]);
+        $user = User::updateOrCreate(
+            ['username' => 'superadmin'],
+            [
+                'name' => 'Superadmin',
+                'password' => Hash::make('1234'),
+                'employeeid' => 1390,
+                'status' => 'active',
+            ]
+        );
+
+        $user->assignRole('Superadmin');
     }
 }
