@@ -32,13 +32,10 @@ class RolePermissionSeeder extends Seeder
             'roles.view',
             'roles.create',
             'roles.update',
-            'roles.delete',
+            // 'roles.delete',
 
             // Activity Logs
             'logs.view',
-
-            // System
-            'profile.view'
         ];
 
         foreach ($permissions as $permission) {

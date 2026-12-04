@@ -15,5 +15,48 @@ use Kreait\Laravel\Firebase\Facades\Firebase;
 
 class UserController extends Controller
 {
-    //
+    public function index(Request $request)
+    {
+        $allowedSortColumns = [
+            'name',
+            'username',
+            'employeeid',
+            'status',
+        ];
+
+        $sortBy = $request->query('sort_by', 'id');
+
+        if (!in_array($sortBy, $allowedSortColumns, true)) {
+            $sortBy = 'id';
+        }
+
+        $sortDirection = $request->query('sort_direction') === 'desc'
+            ? 'desc'
+            : 'asc';
+
+        $perPage = min(
+            max((int) $request->query('per_page', 10), 1),
+            100
+        );
+
+        return User::query()
+            ->select([
+                'id',
+                'name',
+                'username',
+                'employeeid',
+                'status',
+            ])
+            ->when($request->filled('search'), function ($query) use ($request) {
+                $search = $request->query('search');
+
+                $query->where(function ($q) use ($search) {
+                    $q->where('name', 'like', "%{$search}%")
+                        ->orWhere('username', 'like', "%{$search}%")
+                        ->orWhere('employeeid', 'like', "%{$search}%");
+                });
+            })
+            ->orderBy($sortBy, $sortDirection)
+            ->paginate($perPage);
+    }
 }

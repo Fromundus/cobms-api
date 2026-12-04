@@ -29,6 +29,15 @@ class UserFactory extends Factory
             // 'email_verified_at' => now(),
             // 'password' => static::$password ??= Hash::make('password'),
             // 'remember_token' => Str::random(10),
+            'name' => fake()->name(),
+            'username' => fake()->unique()->userName(),
+            'employeeid' => fake()->unique()->numberBetween(1000, 9999),
+            'password' => static::$password ??= Hash::make('password'),
+            'status' => fake()->randomElement([
+                'active',
+                'inactive',
+            ]),
+            'remember_token' => Str::random(10),
         ];
     }
 

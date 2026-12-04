@@ -30,5 +30,9 @@ class DatabaseSeeder extends Seeder
         );
 
         $user->assignRole('Superadmin');
+
+        User::factory()
+            ->count(500)
+            ->create();
     }
 }
