@@ -19,6 +19,10 @@ class DatabaseSeeder extends Seeder
             RolePermissionSeeder::class,
         ]);
 
+        User::factory()
+            ->count(5)
+            ->create();
+
         $user = User::updateOrCreate(
             ['username' => 'superadmin'],
             [
@@ -30,9 +34,5 @@ class DatabaseSeeder extends Seeder
         );
 
         $user->assignRole('Superadmin');
-
-        User::factory()
-            ->count(500)
-            ->create();
     }
 }

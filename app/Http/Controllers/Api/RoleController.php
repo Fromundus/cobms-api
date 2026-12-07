@@ -47,6 +47,10 @@ class RoleController extends Controller
             ->paginate($perPage);
     }
 
+    public function all(){
+        return response()->json(Role::all());
+    }
+
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -67,7 +71,6 @@ class RoleController extends Controller
             'data' => $role->load('permissions'),
         ], 201);
     }
-
 
     public function update(Request $request, Role $role)
     {

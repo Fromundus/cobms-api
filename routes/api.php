@@ -17,12 +17,21 @@ use Illuminate\Support\Facades\Route;
 Route::middleware(['auth:sanctum'])->group(function(){
     Route::get('/me', [AuthController::class, 'me']);
     Route::post('/logout', [AuthController::class, 'logout']);
-
-    Route::get('/users', [UserController::class, 'index']);
+    
     Route::get('/permissions', [PermissionController::class, 'index']);
+    
+    Route::prefix('/users')->group(function(){
+        Route::get('/', [UserController::class, 'index']);
+        Route::post('/', [UserController::class, 'store']);
+        Route::put('/{user}', [UserController::class, 'update']);
+        Route::put('/update-status/{user}', [UserController::class, 'updateStatus']);
+        Route::put('/reset-password/{user}', [UserController::class, 'resetPassword']);
+        Route::delete('/{user}', [UserController::class, 'destroy']);
+    });
 
     Route::prefix('/roles')->group(function(){
         Route::get('/', [RoleController::class, 'index']);
+        Route::get('/all', [RoleController::class, 'all']);
         Route::post('/', [RoleController::class, 'store']);
         Route::put('/{role}', [RoleController::class, 'update']);
     });

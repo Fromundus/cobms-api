@@ -12,28 +12,6 @@ use Illuminate\Validation\ValidationException;
 
 class AuthController extends Controller
 {
-    public function register(Request $request)
-    {
-        $data = $request->validate([
-            'name' => 'required|string|unique:users',
-            'fullname' => 'required|string',
-            // 'email' => 'required|email|unique:users',
-            // 'password' => 'required|confirmed|string|min:6',
-            'role' => 'required|string',
-        ]);
-
-        $user = User::create([
-            'name' => $data['name'],
-            // 'email' => $data['email'],
-            'fullname' => $data['fullname'],
-            'role' => $data['role'],
-            'password' => Hash::make(123456),
-            // 'status' => 'active',
-        ]);
-
-        return response()->json($user, 201);
-    }
-
     public function login(Request $request)
     {
         $credentials = $request->validate([
@@ -49,11 +27,11 @@ class AuthController extends Controller
             ]);
         }
 
-        // if($user && $user->status !== "active"){
-        //     throw ValidationException::withMessages([
-        //         'name' => ['Inactive Account.'],
-        //     ]);
-        // }
+        if($user && $user->status !== "active"){
+            throw ValidationException::withMessages([
+                'name' => ['Inactive Account.'],
+            ]);
+        }
 
         $token = $user->createToken('api_token')->plainTextToken;
 
