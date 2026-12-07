@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Services\BroadcastEventService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -133,6 +134,8 @@ class UserController extends Controller
 
         $user->assignRole($validated['role']);
 
+        BroadcastEventService::signal('users');
+
         return response()->json([
             'data' => 'User created successfully',
         ]);
@@ -156,6 +159,8 @@ class UserController extends Controller
 
         $user->syncRoles([$validated['role']]);
 
+        BroadcastEventService::signal('users');
+
         return response()->json([
             'data' => 'User updated successfully',
         ]);
@@ -172,6 +177,8 @@ class UserController extends Controller
             ]);
         }
 
+        BroadcastEventService::signal('users');
+
         return response()->json(201);
     }
 
@@ -185,6 +192,8 @@ class UserController extends Controller
 
     public function destroy(User $user){
         $user->delete();
+
+        BroadcastEventService::signal('users');
 
         return response()->json([
             'data' => 'User deleted successfully'

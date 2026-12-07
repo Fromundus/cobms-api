@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Services\BroadcastEventService;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Spatie\Permission\Models\Role;
@@ -66,6 +67,8 @@ class RoleController extends Controller
 
         $role->syncPermissions($validated['permissions'] ?? []);
 
+        BroadcastEventService::signal('roles');
+
         return response()->json([
             'message' => 'Role created successfully.',
             'data' => $role->load('permissions'),
@@ -90,6 +93,8 @@ class RoleController extends Controller
         ]);
 
         $role->syncPermissions($validated['permissions'] ?? []);
+
+        BroadcastEventService::signal('roles');
 
         return response()->json([
             'message' => 'Role updated successfully.',

@@ -36,11 +36,6 @@ class BroadcastEvent implements ShouldBroadcast
         ];
     }
 
-    // public function broadcastAs(): string
-    // {
-    //     return 'BroadcastEvent';
-    // }
-
     public function broadcastWith(){
         return $this->payload;
     }
