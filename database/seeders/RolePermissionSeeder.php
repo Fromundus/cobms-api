@@ -22,6 +22,12 @@ class RolePermissionSeeder extends Seeder
             // Dashboard
             'dashboard.view',
 
+            // Accounts
+            'accounts.view',
+            'accounts.create',
+            'accounts.update',
+            'accounts.delete',
+
             // Users
             'users.view',
             'users.create',

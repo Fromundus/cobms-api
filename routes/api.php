@@ -36,6 +36,11 @@ Route::middleware(['auth:sanctum'])->group(function(){
         Route::put('/{role}', [RoleController::class, 'update']);
     });
 
+    Route::prefix('/accounts')->group(function(){
+        Route::get('/', [AccountController::class, 'index']);
+        Route::get('/list', [AccountController::class, 'list']);
+        Route::get('/{account}', [AccountController::class, 'show']);
+    });
     
     Route::put('/change-password', [UserController::class, 'changePassword']);
 });
