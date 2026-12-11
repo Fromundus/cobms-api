@@ -65,6 +65,6 @@ class AccountController extends Controller
             'descendants',
         ]);
 
-        return response()->json([$account]);
+        return response()->json($account);
     }
 }

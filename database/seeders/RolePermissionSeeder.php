@@ -24,9 +24,18 @@ class RolePermissionSeeder extends Seeder
 
             // Accounts
             'accounts.view',
-            'accounts.create',
-            'accounts.update',
-            'accounts.delete',
+
+            // Annual Budgets
+            'annual-budgets.view',
+            'annual-budgets.create',
+            'annual-budgets.update',
+            'annual-budgets.delete',
+
+            // Budgets
+            'account-budgets.view',
+            'account-budgets.create',
+            'account-budgets.update',
+            'account-budgets.delete',
 
             // Users
             'users.view',

@@ -59,4 +59,9 @@ class Account extends Model
     {
         return $this->budget_mode === 'sum_children';
     }
+
+    public function accountBudgets()
+    {
+        return $this->hasMany(AccountBudget::class);
+    }
 }
