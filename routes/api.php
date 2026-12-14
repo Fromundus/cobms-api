@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\AccountBudgetController;
 use App\Http\Controllers\Api\AccountController;
 use App\Http\Controllers\Api\AnnualBudgetController;
 use App\Http\Controllers\Api\AuthController;
@@ -48,6 +49,13 @@ Route::middleware(['auth:sanctum'])->group(function(){
         Route::get('/all', [AnnualBudgetController::class, 'all']);
         Route::post('/', [AnnualBudgetController::class, 'store']);
         Route::put('/{annualBudget}', [AnnualBudgetController::class, 'update']);
+        //ACCOUNT BUDGETS
+        Route::post('/{annualBudget}/account-budgets', [AccountBudgetController::class, 'store']);
+    });
+
+    Route::prefix('/account-budgets')->group(function(){
+        Route::put('/{accountBudget}', [AccountBudgetController::class, 'update']);
+        Route::delete('/{accountBudget}', [AccountBudgetController::class, 'destroy']);
     });
     
     Route::put('/change-password', [UserController::class, 'changePassword']);

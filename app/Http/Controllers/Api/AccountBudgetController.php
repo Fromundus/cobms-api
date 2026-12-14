@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Account;
 use App\Models\AccountBudget;
 use App\Models\AnnualBudget;
+use App\Services\BroadcastEventService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -55,6 +56,8 @@ class AccountBudgetController extends Controller
             return $accountBudget;
         });
 
+        BroadcastEventService::signal('accounts');
+
         return response()->json([
             'message' => 'Budget allocation created successfully.',
             'data' => $accountBudget->load(['account', 'lines']),
@@ -96,6 +99,8 @@ class AccountBudgetController extends Controller
             $accountBudget->lines()->createMany($validated['lines']);
         });
 
+        BroadcastEventService::signal('accounts');
+
         return response()->json([
             'message' => 'Budget allocation updated successfully.',
             'data' => $accountBudget->fresh()->load(['account', 'lines']),
@@ -105,6 +110,8 @@ class AccountBudgetController extends Controller
     public function destroy(AccountBudget $accountBudget)
     {
         $accountBudget->delete();
+
+        BroadcastEventService::signal('accounts');
 
         return response()->json([
             'message' => 'Budget allocation deleted successfully.',

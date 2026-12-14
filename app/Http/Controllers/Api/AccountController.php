@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Account;
+use App\Models\AnnualBudget;
 use Illuminate\Http\Request;
 
 class AccountController extends Controller
@@ -58,13 +59,32 @@ class AccountController extends Controller
         return response()->json($accounts);
     }
 
-    public function show(Account $account)
+    public function show(Request $request, Account $account)
     {
+        $year = $request->query('year');
+
+        $annualBudget = AnnualBudget::where('year', $year)->first();
+
         $account->load([
             'parent',
             'descendants',
         ]);
 
-        return response()->json($account);
-    }
+        $accountBudgets = $account->accountBudgets()
+            ->when($annualBudget, function ($query) use ($annualBudget) {
+                $query->where('annual_budget_id', $annualBudget->id);
+            })
+            ->with(['lines', 'annualBudget'])
+            ->latest()
+            ->get();
+
+        return response()->json([
+            'data' => [
+                ...$account->toArray(),
+                'annual_budget_id' => $annualBudget?->id,
+                'annual_budget_status' => $annualBudget?->status,
+                'account_budgets' => $accountBudgets,
+            ],
+        ]);
+}
 }
