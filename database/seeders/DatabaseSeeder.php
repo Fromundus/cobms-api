@@ -20,9 +20,9 @@ class DatabaseSeeder extends Seeder
             AccountSeeder::class,
         ]);
 
-        User::factory()
-            ->count(5)
-            ->create();
+        // User::factory()
+        //     ->count(5)
+        //     ->create();
 
         $user = User::updateOrCreate(
             ['username' => 'superadmin'],
