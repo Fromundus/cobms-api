@@ -39,7 +39,7 @@ Route::middleware(['auth:sanctum'])->group(function(){
     });
 
     Route::prefix('/accounts')->group(function(){
-        Route::get('/', [AccountController::class, 'index']);
+        Route::get('/all/{annualBudget}', [AccountController::class, 'index']);
         Route::get('/list', [AccountController::class, 'list']);
         Route::get('/{account}', [AccountController::class, 'show']);
     });

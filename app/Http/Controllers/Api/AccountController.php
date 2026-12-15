@@ -5,17 +5,22 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\Account;
 use App\Models\AnnualBudget;
+use App\Services\AccountService;
 use Illuminate\Http\Request;
 
 class AccountController extends Controller
 {
-    public function index()
+    public function index(AnnualBudget $annualBudget)
     {
         $accounts = Account::query()
             ->mainAccounts()
             ->with('descendants')
             ->orderBy('code')
             ->get();
+
+        foreach ($accounts as $account) {
+            AccountService::calculateBudget($account, $annualBudget);
+        }
 
         return response()->json($accounts);
     }
@@ -69,6 +74,11 @@ class AccountController extends Controller
             'parent',
             'descendants',
         ]);
+
+        $account->setAttribute(
+            'budget_amount',
+            AccountService::calculateBudget($account, $annualBudget)
+        );
 
         $accountBudgets = $account->accountBudgets()
             ->when($annualBudget, function ($query) use ($annualBudget) {
